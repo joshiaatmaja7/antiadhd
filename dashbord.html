@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <div>
+            <div class="logo">Anti-ADHD</div>
+            <div class="nav">
+                <a href="/" class="active">Dashboard</a>
+                <a href="/tasks">Tasks</a>
+                <a href="/focus">Focus</a>
+                <a href="/chat">Chat</a>
+                <a href="/notes">Notes</a>
+            </div>
+        </div>
+        <div class="logout">
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="page-title">Dashboard</div>
+
+        <div class="card">
+            <h2>🎧 Jump Back In</h2>
+            <p>Resume focus or continue chat.</p>
+        </div>
+
+        <div class="card">
+            <h2>🔥 Pending Tasks</h2>
+            {% for task in pending %}
+                <p>• {{ task[2] }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="card">
+            <h2>✅ Recently Done</h2>
+            {% for task in completed %}
+                <p>• {{ task[2] }}</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</div>
+<!-- FLOATING FOCUS PLAYER -->
+
+<div id="focusPlayer" class="focus-player">
+  
+  <div class="focus-info">
+    <span id="focusStatus">Focus session ready</span>
+  </div>
+
+  <div class="focus-controls">
+    <button onclick="startFocus()">▶</button>
+    <button onclick="pauseFocus()">⏸</button>
+    <button onclick="stopFocus()">⏹</button>
+  </div>
+
+</div>
+
+<script>
+
+let focusTime = 1500;
+let focusInterval = null;
+
+function updateFocusUI(){
+    let m = Math.floor(focusTime/60);
+    let s = focusTime%60;
+
+    document.getElementById("focusStatus").innerText =
+        "Focus: "+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function startFocus(){
+
+    if(focusInterval) return;
+
+    focusInterval = setInterval(()=>{
+
+        if(focusTime <=0){
+
+            clearInterval(focusInterval);
+            focusInterval = null;
+
+            alert("Focus session completed!");
+            return;
+        }
+
+        focusTime--;
+        updateFocusUI();
+
+    },1000);
+
+}
+
+function pauseFocus(){
+
+    clearInterval(focusInterval);
+    focusInterval = null;
+
+}
+
+function stopFocus(){
+
+    clearInterval(focusInterval);
+    focusInterval = null;
+
+    focusTime = 1500;
+    updateFocusUI();
+
+}
+
+
+
+</script>
+</body>
+</html>

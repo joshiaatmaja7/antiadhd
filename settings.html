@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+<div class="sidebar">
+<h2>🧠 Anti-ADHD</h2>
+<a href="/">🏠 Dashboard</a>
+<a href="/tasks">✅ Tasks</a>
+<a href="/focus">⏱ Focus</a>
+<a href="/chat">💬 Chat</a>
+</div>
+<div class="main">
+<h2>Settings</h2>
+<p>Customization coming soon.</p>
+</div>
+</div>
+<div class="sidebar">
+    <div>
+        <div class="logo">Anti-ADHD</div>
+
+        <div class="sidebar-nav">
+            <a href="/" class="active">Dashboard</a>
+            <a href="/tasks">Tasks</a>
+            <a href="/focus">Focus</a>
+            <a href="/chat">Chat</a>
+            <a href="/notes">Notes</a>
+        </div>
+    </div>
+
+    <div class="logout">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+<div class="voice-btn" onclick="startVoice()">🎤</div>
+
+<script>
+function startVoice() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = "en-US";
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    const text = event.results[0][0].transcript.toLowerCase();
+    console.log(text);
+
+    if (text.includes("chat")) {
+      window.location.href = "/chat";
+    } 
+    else if (text.includes("focus") || text.includes("timer")) {
+      window.location.href = "/focus";
+    } 
+    else if (text.includes("task")) {
+      window.location.href = "/tasks";
+    } 
+    else if (text.includes("dashboard") || text.includes("home")) {
+      window.location.href = "/";
+    }
+  };
+}
+</script>
+</body>
+</html>

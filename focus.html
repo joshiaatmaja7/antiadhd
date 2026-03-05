@@ -1,0 +1,115 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="focus-page">
+    <h2>Focus Mode</h2>
+
+    <div class="timer-box">
+        <div id="timerDisplay">25:00</div>
+    </div>
+
+    <div class="timer-buttons">
+        <button onclick="startTimer()">Start</button>
+        <button onclick="pauseTimer()">Pause</button>
+        <button onclick="stopTimer()">Stop</button>
+        <button onclick="startVoice()">Voice</button>
+    </div>
+</div>
+
+<div class="focus-player">
+    <div class="focus-left">
+        <span class="focus-label">Deep Work Session</span>
+        <span id="bottomTimer">25:00</span>
+    </div>
+
+    <div class="focus-controls">
+        <button onclick="startTimer()">▶</button>
+        <button onclick="pauseTimer()">⏸</button>
+        <button onclick="stopTimer()">⏹</button>
+    </div>
+</div>
+
+<script>
+let time = 1500;
+let interval = null;
+let recognition = null;
+let alarmSound = null;
+
+function updateDisplay() {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+
+    let formatted =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
+    document.getElementById("timerDisplay").innerText = formatted;
+    document.getElementById("bottomTimer").innerText = formatted;
+}
+
+function startTimer() {
+    if (interval) return;
+
+    interval = setInterval(function () {
+        time--;
+        updateDisplay();
+
+        if (time <= 0) {
+            clearInterval(interval);
+            interval = null;
+            playAlarm();
+        }
+    }, 1000);
+}
+
+function pauseTimer() {
+    clearInterval(interval);
+    interval = null;
+}
+
+function stopTimer() {
+    clearInterval(interval);
+    interval = null;
+    time = 1500;
+    updateDisplay();
+}
+
+function playAlarm() {
+    alarmSound = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");
+    alarmSound.loop = true;
+    alarmSound.play();
+}
+
+function stopAlarm() {
+    if (alarmSound) {
+        alarmSound.pause();
+        alarmSound.currentTime = 0;
+    }
+}
+
+function startVoice() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        alert("Voice not supported in this browser");
+        return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+
+    recognition.onresult = function(event) {
+        let command = event.results[0][0].transcript.toLowerCase();
+
+        if (command.includes("start")) startTimer();
+        if (command.includes("pause")) pauseTimer();
+        if (command.includes("stop")) stopTimer();
+    };
+
+    recognition.start();
+}
+
+updateDisplay();
+</script>
+
+{% endblock %}

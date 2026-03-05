@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+.auth-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 350px;
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.auth-card h2 {
+    color: #3b5bdb;
+    margin-bottom: 20px;
+}
+
+.auth-card input {
+    margin-bottom: 15px;
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.auth-card a {
+    display: block;
+    margin-top: 15px;
+    color: #3b5bdb;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Welcome Back 👋</h2>
+
+        <form method="POST">
+            <input name="username" placeholder="Username" required>
+            <input name="password" type="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <a href="/register">Create Account</a>
+    </div>
+</div>
+<div class="sidebar">
+    <div>
+        <div class="logo">Anti-ADHD</div>
+
+        <div class="sidebar-nav">
+            <a href="/" class="active">Dashboard</a>
+            <a href="/tasks">Tasks</a>
+            <a href="/focus">Focus</a>
+            <a href="/chat">Chat</a>
+            <a href="/notes">Notes</a>
+        </div>
+    </div>
+
+    <div class="logout">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+<div class="voice-btn" onclick="startVoice()">🎤</div>
+
+<script>
+function startVoice() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = "en-US";
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    const text = event.results[0][0].transcript.toLowerCase();
+    console.log(text);
+
+    if (text.includes("chat")) {
+      window.location.href = "/chat";
+    } 
+    else if (text.includes("focus") || text.includes("timer")) {
+      window.location.href = "/focus";
+    } 
+    else if (text.includes("task")) {
+      window.location.href = "/tasks";
+    } 
+    else if (text.includes("dashboard") || text.includes("home")) {
+      window.location.href = "/";
+    }
+  };
+}
+</script>
+</body>
+</html>

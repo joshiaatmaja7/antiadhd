@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tasks</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+    <div class="logo">Anti-ADHD</div>
+
+    <div class="nav">
+        <a href="/">Dashboard</a>
+        <a href="/tasks" class="active">Tasks</a>
+        <a href="/focus">Focus</a>
+        <a href="/chat">Chat</a>
+        <a href="/notes">Notes</a>
+    </div>
+
+    <div class="logout">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="main">
+
+<div class="page-title">Tasks</div>
+
+<div class="card">
+<h3>Active Tasks</h3>
+
+{% if active %}
+    {% for task in active %}
+        <p style="margin-bottom:8px;">
+            {{ task[2] }}
+            <a href="/complete_task/{{ task[0] }}" style="margin-left:10px; font-size:13px;">Mark done</a>
+        </p>
+    {% endfor %}
+{% else %}
+    <p style="color:#6b7280;">No active tasks</p>
+{% endif %}
+</div>
+
+<div class="card">
+<h3>Add Task</h3>
+
+<form method="POST" action="/add_task">
+    <input name="title" placeholder="Task title" required>
+    <input name="category" placeholder="Category">
+    <input name="priority" placeholder="Priority">
+    <input name="mood" placeholder="Mood">
+    <button type="submit">Add Task</button>
+</form>
+
+</div>
+
+</div>
+</div><div class="voice-btn" onclick="startVoice()">🎤</div>
+
+<script>
+function startVoice() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = "en-US";
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    const text = event.results[0][0].transcript.toLowerCase();
+    console.log(text);
+
+    if (text.includes("chat")) {
+      window.location.href = "/chat";
+    } 
+    else if (text.includes("focus") || text.includes("timer")) {
+      window.location.href = "/focus";
+    } 
+    else if (text.includes("task")) {
+      window.location.href = "/tasks";
+    } 
+    else if (text.includes("dashboard") || text.includes("home")) {
+      window.location.href = "/";
+    }
+  };
+}
+</script>
+
+</body>
+</html>

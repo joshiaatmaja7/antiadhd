@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+    <div class="sidebar-top">
+        <a href="/">🏠 Dashboard</a>
+        <a href="/tasks">📋 Tasks</a>
+        <a href="/focus">⏱ Focus</a>
+        <a href="/chat">💬 Chat</a>
+        <a href="/notes">📝 Notes</a>
+    </div>
+
+    <div class="logout">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="main">
+
+<div class="section">
+<h2>🎧 Jump Back In</h2>
+<div class="card-row">
+{% for task in recent %}
+<div class="small-card highlight-blue">
+{{ task[0] }}
+</div>
+{% endfor %}
+</div>
+</div>
+
+<div class="section">
+<h2>🔥 Pending Tasks</h2>
+<div class="card-row">
+{% for task in pending %}
+<div class="small-card highlight-orange">
+{{ task[0] }}
+</div>
+{% endfor %}
+</div>
+</div>
+
+<div class="section">
+<h2>✅ Recently Done</h2>
+<div class="card-row">
+{% for task in done %}
+<div class="small-card highlight-pink">
+{{ task[0] }}
+</div>
+{% endfor %}
+</div>
+</div>
+
+</div>
+</div>
+<div class="sidebar">
+    <div>
+        <div class="logo">Anti-ADHD</div>
+
+        <div class="sidebar-nav">
+            <a href="/" class="active">Dashboard</a>
+            <a href="/tasks">Tasks</a>
+            <a href="/focus">Focus</a>
+            <a href="/chat">Chat</a>
+            <a href="/notes">Notes</a>
+        </div>
+    </div>
+
+    <div class="logout">
+        <a href="/logout">Logout</a>
+    </div>
+</div><div class="voice-btn" onclick="startVoice()">🎤</div>
+
+<script>
+function startVoice() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = "en-US";
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    const text = event.results[0][0].transcript.toLowerCase();
+    console.log(text);
+
+    if (text.includes("chat")) {
+      window.location.href = "/chat";
+    } 
+    else if (text.includes("focus") || text.includes("timer")) {
+      window.location.href = "/focus";
+    } 
+    else if (text.includes("task")) {
+      window.location.href = "/tasks";
+    } 
+    else if (text.includes("dashboard") || text.includes("home")) {
+      window.location.href = "/";
+    }
+  };
+}
+</script>
+</body>
+</html>

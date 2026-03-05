@@ -1,0 +1,48 @@
+<div class="container">
+<div class="sidebar">
+  <div>
+    <div class="logo">Anti-ADHD</div>
+    <div class="nav">
+      <a href="/">Dashboard</a>
+      <a href="/tasks">Tasks</a>
+      <a href="/focus">Focus</a>
+      <a href="/chat" class="active">Chat</a>
+    </div>
+  </div>
+  <div class="logout"><a href="/logout">Logout</a></div>
+</div>
+
+<div class="main">
+<div class="page-title">AI Assistant</div>
+
+<div class="chat-box" id="chatBox"></div>
+
+<div>
+<input id="msg" placeholder="Type message..." />
+<button onclick="sendMsg()">Send</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function sendMsg() {
+  let msg = document.getElementById("msg").value;
+  let box = document.getElementById("chatBox");
+
+  box.innerHTML += `<div class="message user">${msg}</div>`;
+
+  fetch("/chat_api", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({message: msg})
+  })
+  .then(res => res.json())
+  .then(data => {
+    box.innerHTML += `<div class="message bot">${data.reply}</div>`;
+    box.scrollTop = box.scrollHeight;
+  });
+
+  document.getElementById("msg").value = "";
+}
+</script>
